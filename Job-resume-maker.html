@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
-    <title>Free Job Resume Maker Online | Instant PDF HD Image Download</title>
+    <title>Job Resume Online CV | Free CV Download with ATS </title>
     <meta name="description" content="Create a professional Job Resume or CV online for free. 10 ATS-friendly templates with instant A4 PDF and HD JPG download.">
     <meta name="keywords" content="free job resume maker, ATS resume builder India, fresher resume format PDF free, government job CV maker, typing speed resume maker">
     <meta name="author" content="National Typing Hub">
@@ -16,7 +16,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nationaltypinghub.in/Job-resume-maker.html">
-    <meta property="og:title" content="Free Online Job Resume Maker | 10 Premium & ATS Templates">
+    <meta property="og:title" content="Free Online Job Resume Maker | 10 Premium &amp; ATS Templates">
     <meta property="og:description" content="Build a clean, recruiter-ready resume in 3 easy steps. 100% free and private browser-based A4 PDF download.">
     <meta property="og:image" content="https://nationaltypinghub.in/favicon.svg">
 
@@ -181,7 +181,19 @@
         .preview-box-wrapper { position: relative; overflow: hidden; border-radius: 4px; box-shadow: 0 12px 30px rgba(0,0,0,0.18); flex-shrink: 0; background: #ffffff; }
 
         .download-hub { background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 24px 20px; text-align: center; margin-bottom: 20px; }
-        .privacy-shield-note { background: rgba(16, 185, 129, 0.1); border: 1.5px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 13px 16px; margin: 0 auto 20px auto; max-width: 720px; font-size: 0.88rem; line-height: 1.55; color: var(--text); text-align: left; }
+        .privacy-shield-note { background: rgba(16, 185, 129, 0.1); border: 1.5px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 13px 16px; margin: 0 auto 16px auto; max-width: 720px; font-size: 0.88rem; line-height: 1.55; color: var(--text); text-align: left; }
+
+        /* PDF PAGE MODE SELECTOR */
+        .pdf-mode-box { background: var(--panel); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 auto 20px auto; max-width: 720px; text-align: left; }
+        .pdf-mode-title { font-size: 0.86rem; font-weight: 800; color: var(--text); margin-bottom: 10px; display: block; }
+        .pdf-mode-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 600px) { .pdf-mode-options { grid-template-columns: 1fr; } }
+        .pdf-mode-opt { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; background: var(--bg); transition: 0.2s; }
+        .pdf-mode-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-dim); }
+        .pdf-mode-opt input { margin-top: 3px; accent-color: var(--accent); cursor: pointer; }
+        .pdf-mode-opt span { font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
+        .pdf-mode-opt strong { display: block; color: var(--text); font-size: 0.86rem; margin-bottom: 2px; }
+
         .download-btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 760px; margin: 0 auto; }
         @media (max-width: 680px) { .download-btn-grid { grid-template-columns: 1fr; } }
         .btn-dl-main { padding: 15px 16px; border-radius: 12px; font-weight: 800; font-size: 0.96rem; border: none; cursor: pointer; font-family: 'Poppins', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -213,7 +225,7 @@
 
 <div class="wrapper">
     <div class="ad-sidebar">
-        <div class="nth-ad-slot" data-ad-type="vertical" data-fallback-url="speed-test.html" data-fallback-text="⚡ Check Your Typing Speed & Download Certificate Free ➔"></div>
+        <div class="nth-ad-slot" data-ad-type="vertical" data-fallback-url="speed-test.html" data-fallback-text="⚡ Check Your Typing Speed &amp; Download Certificate Free ➔"></div>
         <div class="nth-ad-slot" data-ad-type="vertical" data-fallback-url="typing-simulators.html" data-fallback-text="🎯 Practice 20+ Official Govt Exam Typing Simulators ➔"></div>
     </div>
 
@@ -221,7 +233,7 @@
         <div class="panel">
             <div class="hero-header">
                 <h1>Free Job Resume Maker (10 Premium ATS Templates)</h1>
-                <p>Build a recruiter-ready Resume or CV for Freshers, Corporate Roles, IT, Banking & Government Jobs in 3 easy steps — 100% Free A4 PDF & HD JPG Download.</p>
+                <p>Build a recruiter-ready Resume or CV for Freshers, Corporate Roles, IT, Banking &amp; Government Jobs in 3 easy steps — 100% Free A4 PDF &amp; HD JPG Download.</p>
                 <div class="toolbar-row">
                     <button type="button" class="pill-btn" onclick="loadSampleProfile('fresher')">🎓 Fill Fresher Sample</button>
                     <button type="button" class="pill-btn" onclick="loadSampleProfile('govt')">🏛️ Fill Govt / Clerk Sample</button>
@@ -256,13 +268,13 @@
                 </div>
 
                 <div class="section-card">
-                    <h2><span>👤 1. Contact & Profile Header</span><span class="sec-hint">Appears at top of resume</span></h2>
+                    <h2><span>👤 1. Contact &amp; Profile Header</span><span class="sec-hint">Appears at top of resume</span></h2>
                     <div class="grid-2">
                         <div class="f-group"><label for="r_fullName">Full Name *</label><input type="text" id="r_fullName" class="f-input" placeholder="e.g. Rahul Sharma" oninput="onFormChange()"></div>
                         <div class="f-group"><label for="r_jobTitle">Target Job Title / Headline</label><input type="text" id="r_jobTitle" class="f-input" placeholder="e.g. Junior Assistant / Software Engineer" oninput="onFormChange()"></div>
                         <div class="f-group"><label for="r_phone">Mobile Number</label><input type="text" id="r_phone" class="f-input" placeholder="e.g. +91-9876543210" oninput="onFormChange()"></div>
                         <div class="f-group"><label for="r_email">Email Address</label><input type="email" id="r_email" class="f-input" placeholder="e.g. rahul.sharma@email.com" oninput="onFormChange()"></div>
-                        <div class="f-group"><label for="r_location">City & State</label><input type="text" id="r_location" class="f-input" placeholder="e.g. Jaipur, Rajasthan" oninput="onFormChange()"></div>
+                        <div class="f-group"><label for="r_location">City &amp; State</label><input type="text" id="r_location" class="f-input" placeholder="e.g. Jaipur, Rajasthan" oninput="onFormChange()"></div>
                         <div class="f-group"><label for="r_linkedin">LinkedIn Profile (Optional)</label><input type="text" id="r_linkedin" class="f-input" placeholder="e.g. linkedin.com/in/rahulsharma" oninput="onFormChange()"></div>
                     </div>
                     <div class="f-group"><label for="r_portfolio">Portfolio / GitHub / Website (Optional)</label><input type="text" id="r_portfolio" class="f-input" placeholder="e.g. github.com/rahulsharma" oninput="onFormChange()"></div>
@@ -290,18 +302,18 @@
                 <div class="section-card">
                     <h2><span>🎯 2. Career Objective / Summary</span><span class="sec-hint">2–3 concise lines</span></h2>
                     <div class="f-group" style="margin-bottom:0;">
-                        <textarea id="r_summary" class="f-textarea" placeholder="e.g. Detail-oriented graduate with strong computer proficiency, 45 WPM English & 35 WPM Hindi typing speed, seeking an administrative or operations role." oninput="onFormChange()"></textarea>
+                        <textarea id="r_summary" class="f-textarea" placeholder="e.g. Detail-oriented graduate with strong computer proficiency, 45 WPM English &amp; 35 WPM Hindi typing speed, seeking an administrative or operations role." oninput="onFormChange()"></textarea>
                     </div>
                 </div>
 
                 <div class="section-card">
-                    <h2><span>⚡ 3. Skills & Typing / Computer Proficiency</span></h2>
+                    <h2><span>⚡ 3. Skills &amp; Typing / Computer Proficiency</span></h2>
                     <div class="f-group"><label for="r_skills">Core Skills (Separate by commas)</label><input type="text" id="r_skills" class="f-input" placeholder="e.g. MS Excel, MS Word, Tally Prime, Data Entry, SQL, Python" oninput="onFormChange()"></div>
-                    <div class="f-group" style="margin-bottom:0;"><label for="r_typingSpeed">Typing Speed & Computer Certifications (Optional)</label><input type="text" id="r_typingSpeed" class="f-input" placeholder="e.g. English: 45 WPM | Hindi Kruti Dev 010: 35 WPM | RSCIT Certified" oninput="onFormChange()"></div>
+                    <div class="f-group" style="margin-bottom:0;"><label for="r_typingSpeed">Typing Speed &amp; Computer Certifications (Optional)</label><input type="text" id="r_typingSpeed" class="f-input" placeholder="e.g. English: 45 WPM | Hindi Kruti Dev 010: 35 WPM | RSCIT Certified" oninput="onFormChange()"></div>
                 </div>
 
                 <div class="section-card">
-                    <h2><span>🎓 4. Education & Qualifications</span><span class="sec-hint">Add latest degree first</span></h2>
+                    <h2><span>🎓 4. Education &amp; Qualifications</span><span class="sec-hint">Add latest degree first</span></h2>
                     <div id="educationRepeater"></div>
                     <button type="button" class="btn-add-item" onclick="addEducationItem()">+ Add Degree / 12th / 10th</button>
                 </div>
@@ -313,21 +325,21 @@
                 </div>
 
                 <div class="section-card">
-                    <h2><span>🚀 6. Key Projects (Optional)</span><span class="sec-hint">Great for students & IT roles</span></h2>
+                    <h2><span>🚀 6. Key Projects (Optional)</span><span class="sec-hint">Great for students &amp; IT roles</span></h2>
                     <div id="projectRepeater"></div>
                     <button type="button" class="btn-add-item" onclick="addProjectItem()">+ Add Project</button>
                 </div>
 
                 <div class="section-card">
-                    <h2><span>🏆 7. Certifications & Achievements (Optional)</span><span class="sec-hint">One item per line</span></h2>
+                    <h2><span>🏆 7. Certifications &amp; Achievements (Optional)</span><span class="sec-hint">One item per line</span></h2>
                     <div class="grid-2">
-                        <div class="f-group" style="margin-bottom:0;"><label for="r_certifications">Certifications & Courses (One per line)</label><textarea id="r_certifications" class="f-textarea" placeholder="RSCIT (VMOU Kota) - 92%" oninput="onFormChange()"></textarea></div>
+                        <div class="f-group" style="margin-bottom:0;"><label for="r_certifications">Certifications &amp; Courses (One per line)</label><textarea id="r_certifications" class="f-textarea" placeholder="RSCIT (VMOU Kota) - 92%" oninput="onFormChange()"></textarea></div>
                         <div class="f-group" style="margin-bottom:0;"><label for="r_achievements">Achievements / Awards (One per line)</label><textarea id="r_achievements" class="f-textarea" placeholder="1st Prize in College Competition" oninput="onFormChange()"></textarea></div>
                     </div>
                 </div>
 
                 <div class="section-card" style="margin-bottom:0;">
-                    <h2><span>📋 8. Personal Details & Declaration (Optional)</span><span class="sec-hint">For Indian Govt / Bank / Walk-in CVs</span></h2>
+                    <h2><span>📋 8. Personal Details &amp; Declaration (Optional)</span><span class="sec-hint">For Indian Govt / Bank / Walk-in CVs</span></h2>
                     <div class="grid-2">
                         <div class="f-group"><label for="r_fatherName">Father's Name</label><input type="text" id="r_fatherName" class="f-input" placeholder="Optional" oninput="onFormChange()"></div>
                         <div class="f-group"><label for="r_dob">Date of Birth</label><input type="text" id="r_dob" class="f-input" placeholder="e.g. 15 Aug 2000" oninput="onFormChange()"></div>
@@ -340,7 +352,7 @@
                 </div>
 
                 <div class="step-nav-row">
-                    <button type="button" class="btn-big btn-next" onclick="goToStep(2)">Next Step: Choose From 10 Templates & Preview ➔</button>
+                    <button type="button" class="btn-big btn-next" onclick="goToStep(2)">Next Step: Choose From 10 Templates &amp; Preview ➔</button>
                 </div>
             </div>
 
@@ -375,10 +387,31 @@
                 <div class="download-hub">
                     <div style="font-size:2.5rem; margin-bottom:6px;">🎉</div>
                     <h2 style="margin:0 0 8px 0; font-size:1.5rem; color:var(--text);">Your Professional Resume is Ready!</h2>
-                    <p style="margin:0 0 18px 0; color:var(--muted); font-size:0.94rem;">Download a crisp, print-ready A4 PDF for job portals & interviews, or an HD JPG image — 100% Free.</p>
+                    <p style="margin:0 0 18px 0; color:var(--muted); font-size:0.94rem;">Download a crisp, print-ready A4 PDF for job portals &amp; interviews, or an HD JPG image — 100% Free.</p>
 
                     <div class="privacy-shield-note">
-                        🔒 <strong>100% Private & Local Browser Processing:</strong> Your resume details, contact information, and uploaded photo stay strictly on your device and are <strong>never</strong> uploaded to or stored on any server. (<a href="privacy-policy.html" target="_blank" style="color:var(--accent); font-weight:700;">Read Privacy Policy</a>)
+                        🔒 <strong>100% Private &amp; Local Browser Processing:</strong> Your resume details, contact information, and uploaded photo stay strictly on your device and are <strong>never</strong> uploaded to or stored on any server. (<a href="privacy-policy.html" target="_blank" style="color:var(--accent); font-weight:700;">Read Privacy Policy</a>)
+                    </div>
+
+                    <!-- CLEAN MULTI-PAGE VS 1-PAGE AUTO-FIT SELECTOR -->
+                    <div class="pdf-mode-box">
+                        <span class="pdf-mode-title">📄 PDF Page Formatting Mode:</span>
+                        <div class="pdf-mode-options">
+                            <label class="pdf-mode-opt">
+                                <input type="radio" name="pdfPageMode" value="smart" checked>
+                                <span>
+                                    <strong>Smart Multi-Page A4 (Recommended)</strong>
+                                    Clean top &amp; bottom margins on every page. Automatically avoids cutting text lines in half.
+                                </span>
+                            </label>
+                            <label class="pdf-mode-opt">
+                                <input type="radio" name="pdfPageMode" value="single">
+                                <span>
+                                    <strong>Fit Everything on 1 Single A4 Page</strong>
+                                    Scales your full resume cleanly onto one crisp page (ideal for freshers &amp; 1-page ATS CVs).
+                                </span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="download-btn-grid">
@@ -395,16 +428,16 @@
             </div>
         </div>
 
-        <div class="nth-ad-slot" data-ad-type="horizontal" data-fallback-url="typing-simulators.html" data-fallback-text="🎯 Preparing for Govt Exams? Practice Free RSSB, SSC, CPCT & HARTRON Typing Simulators ➔"></div>
+        <div class="nth-ad-slot" data-ad-type="horizontal" data-fallback-url="typing-simulators.html" data-fallback-text="🎯 Preparing for Govt Exams? Practice Free RSSB, SSC, CPCT &amp; HARTRON Typing Simulators ➔"></div>
 
         <div class="seo-section">
             <h2>Free Online Job Resume Maker — ATS-Friendly Resume Kaise Banaye?</h2>
             <p>Chahe aap <strong>Fresher</strong> hon, <strong>Private Corporate / IT Job</strong> ke liye apply kar rahe hon, ya <strong>Clerk / DEO / Government Contract Job</strong> ke interview me ja rahe hon — ek clean aur well-structured resume aapka first impression banata hai. Is free builder me aapko <strong>10 unique templates</strong> milte hain bina kisi subscription ya login ke.</p>
             <h3>Kaunsa Resume Template Aapke Liye Best Hai?</h3>
             <ul>
-                <li><strong>MNCs, IT & Campus Placements (99% ATS):</strong> <em>Template #1 (ATS Harvard Classic)</em> ya <em>Template #4 (Tech Minimalist Accent)</em> use karein.</li>
-                <li><strong>Indian Government, PSU, Clerk & Teaching Jobs:</strong> <em>Template #6 (Indian Govt & PSU Format)</em> me official Academic Qualification Table, Typing Speed Highlight aur Declaration block milta hai.</li>
-                <li><strong>Corporate & Experienced Roles:</strong> <em>Template #2 (Executive Navy Split)</em>, <em>Template #3 (Modern Corporate Banner)</em> ya <em>Template #7 (Charcoal & Gold Timeline)</em> chunein.</li>
+                <li><strong>MNCs, IT &amp; Campus Placements (99% ATS):</strong> <em>Template #1 (ATS Harvard Classic)</em> ya <em>Template #4 (Tech Minimalist Accent)</em> use karein.</li>
+                <li><strong>Indian Government, PSU, Clerk &amp; Teaching Jobs:</strong> <em>Template #6 (Indian Govt &amp; PSU Format)</em> me official Academic Qualification Table, Typing Speed Highlight aur Declaration block milta hai.</li>
+                <li><strong>Corporate &amp; Experienced Roles:</strong> <em>Template #2 (Executive Navy Split)</em>, <em>Template #3 (Modern Corporate Banner)</em> ya <em>Template #7 (Charcoal &amp; Gold Timeline)</em> chunein.</li>
             </ul>
         </div>
 
@@ -424,7 +457,7 @@
             <div class="funnel-card">
                 <div class="funnel-icon" style="font-size:2rem; margin-bottom:8px;">⚡</div>
                 <h4>Typing Speed Test</h4>
-                <p>Verify your Hindi & English WPM and download a free Certificate for your resume.</p>
+                <p>Verify your Hindi &amp; English WPM and download a free Certificate for your resume.</p>
                 <a href="speed-test.html" class="funnel-btn">Check Speed ➔</a>
             </div>
             <div class="funnel-card">
@@ -436,7 +469,7 @@
             <div class="funnel-card">
                 <div class="funnel-icon" style="font-size:2rem; margin-bottom:8px;">🧮</div>
                 <h4>Exam Score Calculator</h4>
-                <p>Calculate exact Net WPM, KDPH & Marks for SSC, RSSB, HARTRON & CPCT.</p>
+                <p>Calculate exact Net WPM, KDPH &amp; Marks for SSC, RSSB, HARTRON &amp; CPCT.</p>
                 <a href="exam-score-calculator.html" class="funnel-btn">Open Calculator ➔</a>
             </div>
         </div>
@@ -444,7 +477,7 @@
 
     <div class="ad-sidebar">
         <div class="nth-ad-slot" data-ad-type="vertical" data-fallback-url="marriage-biodata-maker.html" data-fallback-text="💍 Free Marriage Biodata Maker (12 Royal Templates) ➔"></div>
-        <div class="nth-ad-slot" data-ad-type="vertical" data-fallback-url="english-letter-pad.html" data-fallback-text="✉️ Draft Formal Cover Letters & Applications Free ➔"></div>
+        <div class="nth-ad-slot" data-ad-type="vertical" data-fallback-url="english-letter-pad.html" data-fallback-text="✉️ Draft Formal Cover Letters &amp; Applications Free ➔"></div>
     </div>
 </div>
 
@@ -851,7 +884,7 @@
             if (targetIdx >= list.length) targetIdx = 0;
             selectTemplate(targetIdx);
 
-            showToast("✓ " + (type === "govt" ? "Govt / Clerk" : type === "experienced" ? "Experienced" : "Fresher") + " sample filled! Scroll down or click Next Step to preview.");
+            showToast("✓ " + (type === "govt" ? "Govt / Clerk" : type === "experienced" ? "Experienced" : "Fresher") + " sample filled! Click Next Step to preview.");
             if (currentStep === 2) renderLiveResume();
         } catch (err) {
             alert("Could not load sample: " + err.message);
@@ -952,7 +985,104 @@
         requestAnimationFrame(scalePreviewSafely);
     }
 
-    function captureResumeCanvas() {
+    // =========================================================
+    // SMART WHITESPACE-AWARE MULTI-PAGE PDF SLICING ENGINE
+    // Fixes mid-line slicing & adds clean margins on Templates 1, 6, 7, 9 & all others
+    // =========================================================
+    function getSelectedPdfMode() {
+        var checked = document.querySelector('input[name="pdfPageMode"]:checked');
+        return checked ? checked.value : "smart";
+    }
+
+    function getScanBandX(canvasWidth, layout) {
+        if (layout === "left-sidebar" || layout === "left-sidebar-light") {
+            return { x: Math.floor(canvasWidth * 0.36), w: Math.floor(canvasWidth * 0.58) };
+        }
+        if (layout === "right-sidebar") {
+            return { x: Math.floor(canvasWidth * 0.06), w: Math.floor(canvasWidth * 0.58) };
+        }
+        // Single-column & banner layouts (Templates 1, 3, 4, 6, 7, 9, 10)
+        // Starts at 10% to clear outer borders (Template 6) and timeline lines (Template 7)
+        return { x: Math.floor(canvasWidth * 0.10), w: Math.floor(canvasWidth * 0.80) };
+    }
+
+    function isRowWhite(imgData, rowOffset, rowWidth) {
+        for (var col = 0; col < rowWidth; col += 2) {
+            var idx = rowOffset + col * 4;
+            if (imgData[idx] < 244 || imgData[idx + 1] < 244 || imgData[idx + 2] < 244) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function findCleanCutY(canvas, idealCutY, minCutY, layout) {
+        var ctx = canvas.getContext("2d", { willReadFrequently: true });
+        var band = getScanBandX(canvas.width, layout);
+        var topY = Math.max(0, Math.floor(minCutY));
+        var botY = Math.min(canvas.height - 1, Math.floor(idealCutY));
+        var scanH = botY - topY + 1;
+        if (scanH <= 10 || band.w <= 10) return botY;
+
+        var data = ctx.getImageData(band.x, topY, band.w, scanH).data;
+        var rowStride = band.w * 4;
+        var consecutiveWhite = 0;
+        var requiredGap = 8; // 8px at scale:2 = 4px clean visual gap between lines/sections
+
+        for (var r = scanH - 1; r >= 0; r--) {
+            if (isRowWhite(data, r * rowStride, band.w)) {
+                consecutiveWhite++;
+                if (consecutiveWhite >= requiredGap) {
+                    return topY + r + Math.floor(requiredGap / 2);
+                }
+            } else {
+                consecutiveWhite = 0;
+            }
+        }
+
+        // Fallback: accept a 4px white gap if content is very dense
+        consecutiveWhite = 0;
+        for (var r2 = scanH - 1; r2 >= 0; r2--) {
+            if (isRowWhite(data, r2 * rowStride, band.w)) {
+                consecutiveWhite++;
+                if (consecutiveWhite >= 4) {
+                    return topY + r2 + 2;
+                }
+            } else {
+                consecutiveWhite = 0;
+            }
+        }
+        return botY;
+    }
+
+    function trimLeadingWhiteY(canvas, startY, endY, layout) {
+        var ctx = canvas.getContext("2d", { willReadFrequently: true });
+        var band = getScanBandX(canvas.width, layout);
+        var maxScan = Math.min(endY - startY, 120);
+        if (maxScan <= 4 || band.w <= 10) return startY;
+
+        var data = ctx.getImageData(band.x, startY, band.w, maxScan).data;
+        var rowStride = band.w * 4;
+        for (var r = 0; r < maxScan; r++) {
+            if (!isRowWhite(data, r * rowStride, band.w)) {
+                return Math.max(startY, startY + r - 4);
+            }
+        }
+        return startY;
+    }
+
+    function cropCanvasSlice(sourceCanvas, srcY, sliceH) {
+        var c = document.createElement("canvas");
+        c.width = sourceCanvas.width;
+        c.height = Math.max(1, Math.floor(sliceH));
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(sourceCanvas, 0, srcY, sourceCanvas.width, c.height, 0, 0, sourceCanvas.width, c.height);
+        return c;
+    }
+
+    function captureResumeCanvas(isForMultiPagePdf) {
         return new Promise(function (resolve, reject) {
             if (typeof window.html2canvas !== "function") {
                 reject(new Error("Export library is still loading. Please wait 2 seconds and try again."));
@@ -962,6 +1092,14 @@
             var data = collectResumeData();
             stage.innerHTML = renderResumeMarkup(data, currentTemplateIndex);
             var target = stage.firstElementChild;
+
+            // For Template 6 (tabular-classic) on multi-page PDFs, remove outer frame border
+            // so page 1 bottom & page 2 top don't look like a cut box.
+            var list = getTemplatesList();
+            var tpl = list[currentTemplateIndex] || list[0];
+            if (isForMultiPagePdf && target && tpl && tpl.layout === "tabular-classic" && target.scrollHeight > 1160) {
+                target.style.border = "none";
+            }
 
             var runCapture = function () {
                 window.html2canvas(target, {
@@ -996,37 +1134,88 @@
         var prev = btn.textContent;
         btn.textContent = "⏳ Generating A4 PDF...";
         btn.disabled = true;
-        captureResumeCanvas().then(function (canvas) {
+
+        var mode = getSelectedPdfMode();
+        var list = getTemplatesList();
+        var tpl = list[currentTemplateIndex] || list[0];
+        var layout = tpl ? tpl.layout : "single-classic";
+
+        captureResumeCanvas(mode === "smart").then(function (canvas) {
             if (!window.jspdf || !window.jspdf.jsPDF) {
                 throw new Error("PDF library still loading. Please try again.");
             }
-            var imgData = canvas.toDataURL("image/jpeg", 0.96);
             var pdf = new window.jspdf.jsPDF("p", "mm", "a4");
-            var pageW = pdf.internal.pageSize.getWidth();
-            var pageH = pdf.internal.pageSize.getHeight();
-            var imgH = (canvas.height * pageW) / canvas.width;
+            var pageW = pdf.internal.pageSize.getWidth();   // 210mm
+            var pageH = pdf.internal.pageSize.getHeight();  // 297mm
+            var pxPerMm = canvas.width / pageW;
+            var totalImgMm = canvas.height / pxPerMm;
 
-            if (imgH <= pageH + 12) {
-                if (imgH <= pageH) {
-                    pdf.addImage(imgData, "JPEG", 0, 0, pageW, imgH);
+            // Case 1: Force Single Page OR fits naturally within 1.04 pages (avoids tiny 2-line spillover)
+            if (mode === "single" || totalImgMm <= pageH + 10) {
+                var imgData = canvas.toDataURL("image/jpeg", 0.96);
+                if (totalImgMm <= pageH) {
+                    pdf.addImage(imgData, "JPEG", 0, 0, pageW, totalImgMm);
                 } else {
                     var fitW = (canvas.width * pageH) / canvas.height;
-                    pdf.addImage(imgData, "JPEG", (pageW - fitW) / 2, 0, fitW, pageH);
+                    var xOff = (pageW - fitW) / 2;
+                    pdf.addImage(imgData, "JPEG", xOff, 0, fitW, pageH);
                 }
-            } else {
-                var heightLeft = imgH;
-                var position = 0;
-                pdf.addImage(imgData, "JPEG", 0, position, pageW, imgH);
-                heightLeft -= pageH;
-                while (heightLeft > 5) {
-                    position = heightLeft - imgH;
-                    pdf.addPage();
-                    pdf.addImage(imgData, "JPEG", 0, position, pageW, imgH);
-                    heightLeft -= pageH;
+                pdf.save(getCleanFilename("pdf"));
+                showToast("✓ Clean 1-Page A4 PDF Resume downloaded!");
+                return;
+            }
+
+            // Case 2: Smart Multi-Page A4 with Clean Break Detection & Top/Bottom Paper Margins
+            var marginTopContMm = 12;   // Clean 12mm top margin on Page 2+
+            var marginBottomMm = 14;    // Clean 14mm bottom margin on every page (room for page number)
+            var slices = [];
+            var curY = 0;
+            var safetyGuard = 0;
+
+            while (curY < canvas.height - 6 && safetyGuard < 10) {
+                safetyGuard++;
+                var isFirstPage = (slices.length === 0);
+                var topOffsetMm = isFirstPage ? 0 : marginTopContMm;
+                var usableMm = pageH - topOffsetMm - marginBottomMm;
+                var maxSlicePx = Math.floor(usableMm * pxPerMm);
+
+                if (curY + maxSlicePx >= canvas.height) {
+                    slices.push({ y: curY, h: canvas.height - curY, topMm: topOffsetMm });
+                    break;
+                }
+
+                var idealCutY = curY + maxSlicePx;
+                var minCutY = curY + Math.floor(maxSlicePx * 0.72);
+                var cutY = findCleanCutY(canvas, idealCutY, minCutY, layout);
+                if (cutY <= curY + 40) cutY = idealCutY;
+
+                slices.push({ y: curY, h: cutY - curY, topMm: topOffsetMm });
+                curY = trimLeadingWhiteY(canvas, cutY, canvas.height, layout);
+            }
+
+            // Drop trailing blank slice if any
+            if (slices.length > 1 && slices[slices.length - 1].h < Math.floor(10 * pxPerMm)) {
+                slices.pop();
+            }
+
+            var totalPages = slices.length;
+            for (var p = 0; p < totalPages; p++) {
+                if (p > 0) pdf.addPage();
+                var sl = slices[p];
+                var pageCanvas = cropCanvasSlice(canvas, sl.y, sl.h);
+                var sliceMmH = pageCanvas.height / pxPerMm;
+                pdf.addImage(pageCanvas.toDataURL("image/jpeg", 0.96), "JPEG", 0, sl.topMm, pageW, sliceMmH);
+
+                if (totalPages > 1) {
+                    pdf.setFont("helvetica", "normal");
+                    pdf.setFontSize(8.5);
+                    pdf.setTextColor(120, 130, 145);
+                    pdf.text("Page " + (p + 1) + " of " + totalPages, pageW - 14, pageH - 6, { align: "right" });
                 }
             }
+
             pdf.save(getCleanFilename("pdf"));
-            showToast("✓ A4 PDF Resume downloaded!");
+            showToast("✓ Clean " + totalPages + "-Page A4 PDF Resume downloaded!");
         }).catch(function (err) {
             alert(err.message || "Could not generate PDF. Please try again.");
         }).finally(function () {
@@ -1040,7 +1229,7 @@
         var prev = btn.textContent;
         btn.textContent = "⏳ Generating HD Image...";
         btn.disabled = true;
-        captureResumeCanvas().then(function (canvas) {
+        captureResumeCanvas(false).then(function (canvas) {
             var link = document.createElement("a");
             link.download = getCleanFilename("jpg");
             link.href = canvas.toDataURL("image/jpeg", 0.96);
@@ -1055,7 +1244,7 @@
     }
 
     function shareResumeFile() {
-        captureResumeCanvas().then(function (canvas) {
+        captureResumeCanvas(false).then(function (canvas) {
             canvas.toBlob(function (blob) {
                 var file = new File([blob], getCleanFilename("jpg"), { type: "image/jpeg" });
                 if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -1091,7 +1280,6 @@
         });
     }
 
-    // Expose all handlers explicitly on window so onclick/oninput always resolve
     window.goToStep = goToStep;
     window.loadSampleProfile = loadSampleProfile;
     window.clearResumeForm = clearResumeForm;
