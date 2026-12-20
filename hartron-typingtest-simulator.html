@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
-    <title>HARTRON SETC Typing Test Online | Haryana SETC new Updated Tests</title>
-    <meta name="description" content="Practice Haryana HARTRON SETC typing exam online on Simulator for free with no login. English (30 WPM) & Kruti Dev 010 Hindi (25 WPM) HARTRON's exact 5-stroke formula.">
+    <title>HARTRON SETC Typing Test Online | Haryana SETC Typing Mock Simulator</title>
+    <meta name="description" content="Practice Haryana HARTRON SETC typing exam online for free with no login. Official 5-minute English (30 WPM) & Kruti Dev 010 Hindi (25 WPM) simulator using HARTRON's exact 5-stroke formula.">
     <meta name="keywords" content="SETC HARTRON, HARTRON typing test online, HARTRON SETC simulator, Haryana SETC mock test, Kruti Dev 010 typing test, SETC speed formula, HARTRON typing practice">
     <meta name="author" content="National Typing Hub">
     <meta name="robots" content="index, follow">
@@ -33,7 +33,7 @@
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
-        "ratingCount": "4031",
+        "ratingCount": "4041",
         "bestRating": "5",
         "worstRating": "1"
       },
@@ -73,7 +73,7 @@
         "name": "Is Backspace allowed in the HARTRON SETC typing exam?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our simulator includes an optional Strict Mode (Disable Backspace) toggle so you can practice both standard correction and strict no-backspace accuracy building."
+          "text": "Our simulator includes both a Disable Backspace option and a Strict Exam Typing Mode (no live scorebar, no green/red error colors, and no blue word highlighter) so you can practice under real exam conditions."
         }
       }]
     }
@@ -185,8 +185,38 @@
             padding: 13px 15px; border-radius: 10px;
             display: flex; align-items: center; gap: 10px; margin-top: 12px;
         }
-        .checkbox-row input { width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; }
+        .checkbox-row input { width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
         .checkbox-row label { cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--text); }
+
+        /* STRICT EXAM TYPING MODE SELECTOR BOX */
+        .exam-mode-box {
+            background: var(--panel); border: 1.5px solid var(--border);
+            border-radius: 12px; padding: 16px; margin-top: 14px;
+        }
+        .exam-mode-question {
+            font-weight: 800; font-size: 0.96rem; color: var(--text);
+            margin: 0 0 10px 0; display: block;
+        }
+        .exam-mode-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+        }
+        @media (max-width: 620px) { .exam-mode-grid { grid-template-columns: 1fr; } }
+        .mode-card {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 12px 14px; border-radius: 10px;
+            border: 2px solid var(--border); background: var(--bg);
+            cursor: pointer; transition: 0.2s;
+        }
+        .mode-card:hover { border-color: var(--accent); }
+        .mode-card.selected-guided {
+            border-color: var(--accent); background: var(--accent-dim);
+        }
+        .mode-card.selected-strict {
+            border-color: var(--warning); background: rgba(245, 158, 11, 0.12);
+        }
+        .mode-card input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+        .mode-card-title { display: block; font-weight: 700; font-size: 0.92rem; color: var(--text); margin-bottom: 3px; }
+        .mode-card-desc { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
 
         .btn-massive {
             background: var(--accent); color: #ffffff; border: none; padding: 15px 28px;
@@ -202,7 +232,13 @@
             border-bottom: 3px solid var(--accent); padding-bottom: 12px;
             margin-bottom: 16px; flex-wrap: wrap; gap: 12px;
         }
-        .exam-title { margin: 0; font-size: 1.4rem; color: var(--text); font-weight: 800; }
+        .exam-title { margin: 0; font-size: 1.35rem; color: var(--text); font-weight: 800; }
+        .header-right-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .mode-active-pill {
+            display: none; background: rgba(245, 158, 11, 0.16); color: var(--warning);
+            border: 1.5px solid var(--warning); padding: 5px 12px; border-radius: 50px;
+            font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
+        }
         .timer-pill {
             display: inline-flex; align-items: center; gap: 8px;
             background: var(--accent-dim); border: 1.5px solid var(--accent);
@@ -276,8 +312,7 @@
 
         @media (max-width: 768px) {
             .exam-body-split { flex-direction: column; gap: 12px; }
-            .live-stats-panel, #hiddenStatsMsg { width: 100% !important; }
-            .live-stats-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+            .live-stats-panel { width: 100% !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
             .live-stats-panel h3 { display: none; }
             .stat-item { margin: 0; text-align: center; }
             .stat-item .val { font-size: 1.08rem; }
@@ -363,13 +398,29 @@
                     </div>
 
                     <div class="checkbox-row">
-                        <input type="checkbox" id="strictMode">
-                        <label for="strictMode" data-i18n="strict_mode">Enable Strict Mode (Disable Backspace &amp; Delete)</label>
+                        <input type="checkbox" id="disableBackspace">
+                        <label for="disableBackspace" data-i18n="strict_mode">Disable Backspace &amp; Delete Keys</label>
                     </div>
 
-                    <div class="checkbox-row">
-                        <input type="checkbox" id="showLiveStats" checked>
-                        <label for="showLiveStats" data-i18n="lbl_show_stats">Show live stats during test</label>
+                    <!-- CLEAR STRICT EXAM TYPING MODE QUESTION BEFORE START BUTTON -->
+                    <div class="exam-mode-box">
+                        <span class="exam-mode-question" data-i18n="exam_mode_q">🎯 Do you want to practice in Strict Exam Typing Mode?</span>
+                        <div class="exam-mode-grid">
+                            <label class="mode-card selected-guided" id="cardGuided">
+                                <input type="radio" name="typingPracticeMode" value="guided" checked onchange="updateModeCards()">
+                                <div>
+                                    <span class="mode-card-title" data-i18n="mode_guided_title">No — Guided Practice Mode</span>
+                                    <span class="mode-card-desc" data-i18n="mode_guided_desc">Shows live WPM scorebar, blue current-word highlighter, and green/red word feedback.</span>
+                                </div>
+                            </label>
+                            <label class="mode-card" id="cardStrictExam">
+                                <input type="radio" name="typingPracticeMode" value="strict_exam" onchange="updateModeCards()">
+                                <div>
+                                    <span class="mode-card-title" data-i18n="mode_strict_title">Yes — Strict Exam Typing Mode</span>
+                                    <span class="mode-card-desc" data-i18n="mode_strict_desc">Real exam feel: no live scorebar, no green/red error colors, and no blue word highlighter.</span>
+                                </div>
+                            </label>
+                        </div>
                     </div>
                 </div>
 
@@ -380,7 +431,10 @@
             <div id="testScreen" style="display:none;">
                 <div class="exam-header">
                     <h2 class="exam-title" id="currentTestLabel">English Typing Test</h2>
-                    <div class="timer-pill">⏱️ <span id="timerDisplay">05:00</span></div>
+                    <div class="header-right-badges">
+                        <span id="strictExamBadge" class="mode-active-pill" data-i18n="badge_strict_exam">🔒 Strict Exam Mode</span>
+                        <div class="timer-pill">⏱️ <span id="timerDisplay">05:00</span></div>
+                    </div>
                 </div>
 
                 <div id="waitKeystrokeBanner" class="keystroke-wait-banner" data-i18n="wait_keystroke">
@@ -420,11 +474,6 @@
                             <label data-i18n="stat_acc">ACCURACY</label>
                             <div class="val" id="liveAcc" style="color:var(--correct);">100%</div>
                         </div>
-                    </div>
-
-                    <div id="hiddenStatsMsg" style="display:none; padding: 20px; text-align: center; color: var(--accent); font-weight: 700; width: 215px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; box-sizing: border-box;">
-                        <span data-i18n="stats_hidden_msg">Live stats hidden. Focus on accuracy!</span>
-                        <div id="hiddenLiveTime" style="font-size: 2rem; margin-top: 10px; color: var(--text); font-variant-numeric: tabular-nums;">05:00</div>
                     </div>
                 </div>
             </div>
@@ -548,6 +597,7 @@
     var timeRemaining = 300;
     var isTestRunning = false;
     var timerStarted = false;
+    var isStrictExamMode = false;
     var timerInterval = null;
     var startTime = null;
     var wordsArray = [];
@@ -571,8 +621,13 @@
             st_time_5: "5 Minutes (Official)",
             st_time_2: "2 Minutes",
             st_time_1: "1 Minute",
-            strict_mode: "Enable Strict Mode (Disable Backspace & Delete)",
-            lbl_show_stats: "Show live stats during test",
+            strict_mode: "Disable Backspace & Delete Keys",
+            exam_mode_q: "🎯 Do you want to practice in Strict Exam Typing Mode?",
+            mode_guided_title: "No — Guided Practice Mode",
+            mode_guided_desc: "Shows live WPM scorebar, blue current-word highlighter, and green/red word feedback.",
+            mode_strict_title: "Yes — Strict Exam Typing Mode",
+            mode_strict_desc: "Real exam feel: no live scorebar, no green/red error colors, and no blue word highlighter.",
+            badge_strict_exam: "🔒 Strict Exam Mode",
             btn_start: "Start HARTRON Mock Test",
             wait_keystroke: "⌨️ Timer starts automatically on your <strong>first keystroke</strong>. Begin typing below when ready.",
             btn_retake: "Retake Test",
@@ -583,7 +638,6 @@
             stat_mistakes: "MISTAKES",
             stat_keys: "KEY STROKES",
             stat_acc: "ACCURACY",
-            stats_hidden_msg: "Live stats hidden. Focus on accuracy!",
             rest_title: "Take a Deep Breath.",
             rest_desc: "Your first test is complete. The next test will begin automatically.",
             btn_skip: "Skip Rest & Start Next Test",
@@ -624,8 +678,13 @@
             st_time_5: "5 मिनट (आधिकारिक)",
             st_time_2: "2 मिनट",
             st_time_1: "1 मिनट",
-            strict_mode: "स्ट्रिक्ट मोड चालू करें (Backspace व Delete बंद)",
-            lbl_show_stats: "परीक्षण के दौरान लाइव आँकड़े दिखाएं",
+            strict_mode: "Backspace और Delete बटन बंद करें",
+            exam_mode_q: "🎯 क्या आप Strict Exam Typing Mode में अभ्यास करना चाहते हैं?",
+            mode_guided_title: "नहीं — गाइडेड प्रैक्टिस मोड",
+            mode_guided_desc: "लाइव WPM स्कोरबार, नीला वर्ड हाइलाइटर और हरा/लाल गलती रंग दिखाई देगा।",
+            mode_strict_title: "हाँ — स्ट्रिक्ट एग्जाम टाइपिंग मोड",
+            mode_strict_desc: "असली परीक्षा जैसा अनुभव: कोई लाइव स्कोरबार नहीं, कोई हरा/लाल रंग नहीं और कोई नीला हाइलाइटर नहीं।",
+            badge_strict_exam: "🔒 स्ट्रिक्ट एग्जाम मोड",
             btn_start: "HARTRON मॉक टेस्ट शुरू करें",
             wait_keystroke: "⌨️ टाइमर आपके <strong>पहले कीस्ट्रोक</strong> पर अपने आप शुरू होगा। नीचे टाइपिंग शुरू करें।",
             btn_retake: "पुनः प्रयास करें",
@@ -636,7 +695,6 @@
             stat_mistakes: "गलतियाँ",
             stat_keys: "कुल स्ट्रोक्स",
             stat_acc: "सटीकता",
-            stats_hidden_msg: "लाइव आँकड़े छिपाए गए हैं। सटीकता पर ध्यान दें!",
             rest_title: "गहरी सांस लें।",
             rest_desc: "आपका पहला टेस्ट पूरा हो गया है। अगला टेस्ट अपने आप शुरू होगा।",
             btn_skip: "विश्राम छोड़ें और अगला टेस्ट शुरू करें",
@@ -696,12 +754,20 @@
         });
     }
 
-    // Hook into nth-layout.js universal A / अ button
     window.toggleLanguage = function () {
         currentLang = currentLang === "en" ? "hi" : "en";
         localStorage.setItem("nth_lang", currentLang);
         applyTranslations(currentLang);
     };
+
+    function updateModeCards() {
+        var selected = document.querySelector('input[name="typingPracticeMode"]:checked');
+        var isStrict = selected && selected.value === "strict_exam";
+        var cGuided = document.getElementById("cardGuided");
+        var cStrict = document.getElementById("cardStrictExam");
+        if (cGuided) cGuided.className = "mode-card" + (isStrict ? "" : " selected-guided");
+        if (cStrict) cStrict.className = "mode-card" + (isStrict ? " selected-strict" : "");
+    }
 
     // Official HARTRON SETC 5-Stroke Evaluation Engine
     function computeHartronMetrics(rawTypedText, elapsedSeconds, isFinal) {
@@ -710,7 +776,6 @@
         var endsWithSpace = /\s$/.test(rawTypedText);
         var typedWords = trimmed === "" ? [] : trimmed.split(/\s+/).filter(Boolean);
 
-        // Count completed wrong words during typing; include last word on final submit
         var checkCount = isFinal ? typedWords.length : (endsWithSpace ? typedWords.length : Math.max(0, typedWords.length - 1));
         var mistakes = 0;
         for (var i = 0; i < checkCount; i++) {
@@ -748,6 +813,9 @@
             return;
         }
         try { sessionStorage.setItem("nth_last_candidate", candidateName); } catch (e) {}
+
+        var modeRadio = document.querySelector('input[name="typingPracticeMode"]:checked');
+        isStrictExamMode = !!(modeRadio && modeRadio.value === "strict_exam");
 
         document.body.classList.add("exam-focus-mode");
         var seq = document.getElementById("uiSequence").value;
@@ -796,9 +864,9 @@
         document.getElementById("testScreen").style.display = "block";
         document.getElementById("waitKeystrokeBanner").style.display = "block";
 
-        var showStats = document.getElementById("showLiveStats").checked;
-        document.getElementById("liveStatsContainer").style.display = showStats ? "" : "none";
-        document.getElementById("hiddenStatsMsg").style.display = showStats ? "none" : "block";
+        // Hide live scorebar completely in Strict Exam Typing Mode
+        document.getElementById("liveStatsContainer").style.display = isStrictExamMode ? "none" : "";
+        document.getElementById("strictExamBadge").style.display = isStrictExamMode ? "inline-block" : "none";
 
         var display = document.getElementById("referenceBox");
         document.getElementById("currentTestLabel").textContent = currentLang === "hi"
@@ -817,14 +885,15 @@
         var combined = shuffled.slice(0, Math.min(3, shuffled.length)).join(" ").replace(/\u00A0/g, " ").replace(/[\r\n]+/g, " ").trim();
         wordsArray = combined.split(/\s+/).filter(Boolean);
 
+        // No blue highlighter on word-0 when Strict Exam Mode is active
         display.innerHTML = wordsArray.map(function (w, i) {
-            return '<span id="word-' + i + '" class="word' + (i === 0 ? ' current-word' : '') + '">' + esc(w) + '</span>';
+            var cls = (!isStrictExamMode && i === 0) ? "word current-word" : "word";
+            return '<span id="word-' + i + '" class="' + cls + '">' + esc(w) + '</span>';
         }).join(" ");
 
         display.scrollTop = 0;
         timeRemaining = duration;
         document.getElementById("timerDisplay").textContent = formatMMSS(timeRemaining);
-        document.getElementById("hiddenLiveTime").textContent = formatMMSS(timeRemaining);
 
         isTestRunning = true;
         typeBox.focus();
@@ -839,9 +908,7 @@
 
         timerInterval = setInterval(function () {
             timeRemaining--;
-            var formatted = formatMMSS(timeRemaining);
-            document.getElementById("timerDisplay").textContent = formatted;
-            document.getElementById("hiddenLiveTime").textContent = formatted;
+            document.getElementById("timerDisplay").textContent = formatMMSS(timeRemaining);
             if (timeRemaining <= 0) {
                 processTestEnd(activePhase, true);
             }
@@ -856,33 +923,42 @@
             startCountdownOnFirstKey();
         }
 
+        // FIXED: .filter(Boolean) prevents trailing space from creating an empty token
+        // that pushed the blue highlighter 1 word ahead of the actual word being typed.
         var trimmed = currentVal.trimStart();
-        var typedWords = trimmed === "" ? [] : trimmed.split(/\s+/);
-        var currentIndex = /\s$/.test(currentVal) ? typedWords.length : Math.max(0, typedWords.length - 1);
-        if (trimmed === "") currentIndex = 0;
+        var endsWithSpace = /\s$/.test(currentVal);
+        var typedWords = trimmed === "" ? [] : trimmed.split(/\s+/).filter(Boolean);
+        var currentIndex = trimmed === ""
+            ? 0
+            : (endsWithSpace ? typedWords.length : typedWords.length - 1);
 
-        var wordEls = document.querySelectorAll("#referenceBox .word");
-        for (var j = 0; j < wordEls.length; j++) {
-            wordEls[j].className = "word";
-        }
+        if (!isStrictExamMode) {
+            var wordEls = document.querySelectorAll("#referenceBox .word");
+            for (var j = 0; j < wordEls.length; j++) {
+                wordEls[j].className = "word";
+            }
 
-        for (var i = 0; i < typedWords.length; i++) {
-            var span = document.getElementById("word-" + i);
-            if (!span) break;
-            var tWord = typedWords[i];
-            var rWord = wordsArray[i] || "";
-            if (i < currentIndex) {
-                if (tWord === rWord) span.classList.add("correct");
-                else if (tWord !== "") span.classList.add("incorrect");
-            } else if (i === currentIndex) {
-                if (tWord !== "" && !rWord.startsWith(tWord)) span.classList.add("incorrect");
-                else span.classList.add("current-word");
+            for (var i = 0; i < typedWords.length; i++) {
+                var span = document.getElementById("word-" + i);
+                if (!span) break;
+                var tWord = typedWords[i];
+                var rWord = wordsArray[i] || "";
+                if (i < currentIndex) {
+                    if (tWord === rWord) span.classList.add("correct");
+                    else if (tWord !== "") span.classList.add("incorrect");
+                } else if (i === currentIndex) {
+                    if (tWord !== "" && !rWord.startsWith(tWord)) span.classList.add("incorrect");
+                    else span.classList.add("current-word");
+                }
             }
         }
 
+        // Keep reference passage auto-scrolled smoothly in both modes
         var activeSpan = document.getElementById("word-" + currentIndex);
         if (activeSpan) {
-            if (!activeSpan.classList.contains("incorrect")) activeSpan.classList.add("current-word");
+            if (!isStrictExamMode && !activeSpan.classList.contains("incorrect")) {
+                activeSpan.classList.add("current-word");
+            }
             var display = document.getElementById("referenceBox");
             var boxMid = display.clientHeight / 2;
             if (activeSpan.offsetTop > display.scrollTop + display.clientHeight - 40) {
@@ -894,7 +970,7 @@
 
         inputObj.scrollTop = inputObj.scrollHeight;
 
-        if (startTime) {
+        if (!isStrictExamMode && startTime) {
             var elapsedSec = Math.max(1, (new Date() - startTime) / 1000);
             var m = computeHartronMetrics(currentVal, elapsedSec, false);
             document.getElementById("liveWpm").textContent = m.netWpm.toFixed(1);
@@ -1009,7 +1085,7 @@
                     { label: "Accuracy", value: d.acc.toFixed(1) + "%", highlight: true },
                     { label: "Total Keystrokes", value: String(d.strokes), highlight: false },
                     { label: "Mistakes (Penalty)", value: d.mistakes + " (-" + d.penalty.toFixed(1) + " WPM)", highlight: false },
-                    { label: "Time Taken", value: formatMMSS(d.elapsedSec), highlight: false }
+                    { label: "Mode", value: isStrictExamMode ? "Strict Exam Mode" : "Guided Practice", highlight: false }
                 ]
             });
         });
@@ -1060,9 +1136,11 @@
     window.startExamSequence = startExamSequence;
     window.skipRest = skipRest;
     window.forceSubmit = forceSubmit;
+    window.updateModeCards = updateModeCards;
 
     document.addEventListener("DOMContentLoaded", function () {
         applyTranslations(currentLang);
+        updateModeCards();
         initStarRating();
 
         var savedName = "";
@@ -1079,8 +1157,8 @@
 
         var typeBox = document.getElementById("typingBox");
         typeBox.addEventListener("keydown", function (e) {
-            var isStrict = document.getElementById("strictMode").checked;
-            if (isStrict && (e.key === "Backspace" || e.code === "Backspace" || e.key === "Delete")) {
+            var noBackspace = document.getElementById("disableBackspace").checked;
+            if (noBackspace && (e.key === "Backspace" || e.code === "Backspace" || e.key === "Delete")) {
                 e.preventDefault();
             }
         });
