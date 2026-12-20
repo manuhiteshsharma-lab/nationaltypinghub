@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
-    <title>HARTRON SETC Typing Test Online | Haryana SETC Typing Mock Simulator</title>
+    <title>HARTRON SETC Typing Test Online 2026 | Haryana SETC Official Mock Simulator</title>
     <meta name="description" content="Practice Haryana HARTRON SETC typing exam online for free with no login. Official 5-minute English (30 WPM) & Kruti Dev 010 Hindi (25 WPM) simulator using HARTRON's exact 5-stroke formula.">
     <meta name="keywords" content="SETC HARTRON, HARTRON typing test online, HARTRON SETC simulator, Haryana SETC mock test, Kruti Dev 010 typing test, SETC speed formula, HARTRON typing practice">
     <meta name="author" content="National Typing Hub">
@@ -278,7 +278,7 @@
             width: 100%; padding: 15px 18px; font-family: 'Poppins', sans-serif;
             font-size: 1.12rem; line-height: 1.85rem; height: calc((1.85rem * 5) + 32px);
             border: 2px solid var(--border); border-radius: 10px; box-sizing: border-box;
-            resize: none; outline: none; background: var(--panel); color: var(--text);
+            resize: none; outline: none; background: var(--panel); color: var(--text); cursor: default;
         }
         .typing-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim); }
 
@@ -771,30 +771,59 @@
 
     // Official HARTRON SETC 5-Stroke Evaluation Engine
     function computeHartronMetrics(rawTypedText, elapsedSeconds, isFinal) {
-        var totalStrokes = rawTypedText.length;
-        var trimmed = rawTypedText.trimStart();
-        var endsWithSpace = /\s$/.test(rawTypedText);
+        var clean = rawTypedText.replace(/\u00A0/g, " ").replace(/[\u200B-\u200D\uFEFF]/g, "");
+        var totalStrokes = clean.length;
+        var trimmed = clean.trimStart();
+        var endsWithSpace = /\s$/.test(clean);
         var typedWords = trimmed === "" ? [] : trimmed.split(/\s+/).filter(Boolean);
 
         var checkCount = isFinal ? typedWords.length : (endsWithSpace ? typedWords.length : Math.max(0, typedWords.length - 1));
+        var correctWords = 0;
         var mistakes = 0;
+        var correctStrokes = 0;
+        var checkedStrokes = 0;
+
         for (var i = 0; i < checkCount; i++) {
-            if (typedWords[i] !== (wordsArray[i] || "")) {
+            var tw = typedWords[i];
+            var rw = wordsArray[i] || "";
+            var hasSpace = (i < typedWords.length - 1) || endsWithSpace;
+            var wordStrokes = tw.length + (hasSpace ? 1 : 0);
+            checkedStrokes += wordStrokes;
+            if (tw === rw) {
+                correctWords++;
+                correctStrokes += wordStrokes;
+            } else {
                 mistakes++;
             }
         }
 
-        var mins = Math.max(elapsedSeconds / 60, 1 / 60);
+        if (!isFinal && !endsWithSpace && typedWords.length > 0) {
+            var activeIdx = typedWords.length - 1;
+            var activeTw = typedWords[activeIdx];
+            var activeRw = wordsArray[activeIdx] || "";
+            checkedStrokes += activeTw.length;
+            if (activeRw.indexOf(activeTw) === 0) {
+                correctStrokes += activeTw.length;
+            }
+        }
+
+        var effectiveSec = isFinal ? Math.max(1, elapsedSeconds) : Math.max(3, elapsedSeconds);
+        var mins = effectiveSec / 60;
         var totalStandardWords = totalStrokes / 5;
+        var correctStandardWords = correctStrokes / 5;
+
         var grossWpm = totalStandardWords / mins;
         var penaltyWpm = mistakes / mins;
-        var netWpm = Math.max(0, grossWpm - penaltyWpm);
-        var accuracy = totalStandardWords > 0
-            ? Math.max(0, Math.min(100, ((totalStandardWords - mistakes) / totalStandardWords) * 100))
+        var netStdWords = Math.max(0, Math.min(totalStandardWords - mistakes, correctStandardWords));
+        var netWpm = netStdWords / mins;
+        var accuracy = checkedStrokes > 0
+            ? Math.max(0, Math.min(100, (correctStrokes / checkedStrokes) * 100))
             : 100;
 
         return {
             totalStrokes: totalStrokes,
+            correctStrokes: correctStrokes,
+            correctWords: correctWords,
             totalStandardWords: totalStandardWords,
             typedWordsCount: typedWords.length,
             mistakes: mistakes,
@@ -803,6 +832,38 @@
             netWpm: netWpm,
             accuracy: accuracy
         };
+    }
+
+    function lockMouseOnTypingBox(el) {
+        if (!el || el.dataset.mouseLocked === "true") return;
+        el.dataset.mouseLocked = "true";
+        function pinCursorToEnd() {
+            var len = el.value.length;
+            try { el.setSelectionRange(len, len); } catch (err) {}
+        }
+        el.addEventListener("mousedown", function (e) {
+            e.preventDefault();
+            el.focus();
+            pinCursorToEnd();
+        });
+        el.addEventListener("mouseup", function (e) {
+            e.preventDefault();
+            pinCursorToEnd();
+        });
+        el.addEventListener("click", function (e) {
+            e.preventDefault();
+            el.focus();
+            pinCursorToEnd();
+        });
+        el.addEventListener("dblclick", function (e) {
+            e.preventDefault();
+            pinCursorToEnd();
+        });
+        el.addEventListener("select", pinCursorToEnd);
+        el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        el.addEventListener("paste", function (e) { e.preventDefault(); });
+        el.addEventListener("drop", function (e) { e.preventDefault(); });
+        el.addEventListener("dragstart", function (e) { e.preventDefault(); });
     }
 
     function startExamSequence() {
@@ -1162,6 +1223,7 @@
                 e.preventDefault();
             }
         });
+        lockMouseOnTypingBox(typeBox);
         typeBox.addEventListener("input", runTypingLogic);
     });
 })();
