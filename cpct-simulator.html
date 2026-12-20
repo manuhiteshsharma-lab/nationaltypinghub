@@ -273,7 +273,7 @@
         .typing-input {
             width: 100%; padding: 15px 18px; height: calc((2.1rem * 5) + 32px);
             border: 2px solid var(--border); border-radius: 10px; box-sizing: border-box;
-            resize: none; outline: none; background: var(--panel); color: var(--text);
+            resize: none; outline: none; background: var(--panel); color: var(--text); cursor: default;
         }
         .typing-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim); }
 
@@ -774,23 +774,53 @@
         var typedWords = trimmed === "" ? [] : trimmed.split(/\s+/).filter(Boolean);
 
         var checkCount = isFinal ? typedWords.length : (endsWithSpace ? typedWords.length : Math.max(0, typedWords.length - 1));
+        var correctWords = 0;
         var mistakes = 0;
+        var correctStrokes = 0;
+        var checkedStrokes = 0;
+
         for (var i = 0; i < checkCount; i++) {
-            if (typedWords[i] !== (state.words[i] || "")) {
+            var tw = typedWords[i];
+            var rw = state.words[i] || "";
+            var hasSpace = (i < typedWords.length - 1) || endsWithSpace;
+            var wordStrokes = tw.length + (hasSpace ? 1 : 0);
+            checkedStrokes += wordStrokes;
+            if (tw === rw) {
+                correctWords++;
+                correctStrokes += wordStrokes;
+            } else {
                 mistakes++;
             }
         }
 
-        var mins = Math.max(elapsedSeconds / 60, 1 / 60);
-        var totalStdWords = totalStrokes / 5;
-        var grossWpm = totalStdWords / mins;
-        var netWpm = Math.max(0, (totalStdWords - mistakes) / mins);
-        var accuracy = totalStdWords > 0
-            ? Math.max(0, Math.min(100, ((totalStdWords - mistakes) / totalStdWords) * 100))
+        // During live typing, credit matching prefix of the in-progress word so live stats stay smooth
+        if (!isFinal && !endsWithSpace && typedWords.length > 0) {
+            var activeIdx = typedWords.length - 1;
+            var activeTw = typedWords[activeIdx];
+            var activeRw = state.words[activeIdx] || "";
+            checkedStrokes += activeTw.length;
+            if (activeRw.indexOf(activeTw) === 0) {
+                correctStrokes += activeTw.length;
+            }
+        }
+
+        // Stabilize live speed during the first 3 seconds to prevent 100+ WPM spikes
+        var effectiveSec = isFinal ? Math.max(1, elapsedSeconds) : Math.max(3, elapsedSeconds);
+        var mins = effectiveSec / 60;
+        var grossStdWords = totalStrokes / 5;
+        var correctStdWords = correctStrokes / 5;
+
+        var grossWpm = grossStdWords / mins;
+        var netStdWords = Math.max(0, Math.min(grossStdWords - mistakes, correctStdWords));
+        var netWpm = netStdWords / mins;
+        var accuracy = checkedStrokes > 0
+            ? Math.max(0, Math.min(100, (correctStrokes / checkedStrokes) * 100))
             : 100;
 
         return {
             totalStrokes: totalStrokes,
+            correctStrokes: correctStrokes,
+            correctWords: correctWords,
             typedWordsCount: typedWords.length,
             mistakes: mistakes,
             grossWpm: grossWpm,
@@ -798,6 +828,38 @@
             accuracy: accuracy,
             scaledPct: getCpctScaledPercent(netWpm, state.examType)
         };
+    }
+
+    function lockMouseOnTypingBox(el) {
+        if (!el || el.dataset.mouseLocked === "true") return;
+        el.dataset.mouseLocked = "true";
+        function pinCursorToEnd() {
+            var len = el.value.length;
+            try { el.setSelectionRange(len, len); } catch (err) {}
+        }
+        el.addEventListener("mousedown", function (e) {
+            e.preventDefault();
+            el.focus();
+            pinCursorToEnd();
+        });
+        el.addEventListener("mouseup", function (e) {
+            e.preventDefault();
+            pinCursorToEnd();
+        });
+        el.addEventListener("click", function (e) {
+            e.preventDefault();
+            el.focus();
+            pinCursorToEnd();
+        });
+        el.addEventListener("dblclick", function (e) {
+            e.preventDefault();
+            pinCursorToEnd();
+        });
+        el.addEventListener("select", pinCursorToEnd);
+        el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        el.addEventListener("paste", function (e) { e.preventDefault(); });
+        el.addEventListener("drop", function (e) { e.preventDefault(); });
+        el.addEventListener("dragstart", function (e) { e.preventDefault(); });
     }
 
     function launchTest() {
@@ -1043,7 +1105,7 @@
 
         var comparisonHtml = '<div style="font-family:Poppins,Arial,sans-serif;color:#1e293b;padding:10px;">' +
             '<h3 style="color:#2563eb;border-bottom:2px solid #cbd5e1;padding-bottom:6px;margin-top:0;">MP CPCT — ' + layoutLabel + "</h3>" +
-            '<p style="font-size:0.86rem;color:#64748b;margin:4px 0 12px 0;"><strong>Formula:</strong> Net WPM = ((' + m.totalStrokes + " strokes ÷ 5) − " + m.mistakes + " mistakes) ÷ " + (elapsedSec / 60).toFixed(2) + " min = <strong>" + m.netWpm.toFixed(1) + " WPM</strong> (CPCT Scaled Score: <strong>" + m.scaledPct + "%</strong>)</p>" +
+            '<p style="font-size:0.86rem;color:#64748b;margin:4px 0 12px 0;"><strong>Formula:</strong> Correct Strokes = ' + m.correctStrokes + " / " + m.totalStrokes + " | Mistakes = " + m.mistakes + " | Time = " + (elapsedSec / 60).toFixed(2) + " min = <strong>" + m.netWpm.toFixed(1) + " WPM</strong> (CPCT Scaled Score: <strong>" + m.scaledPct + "%</strong>)</p>" +
             '<div style="margin-bottom:12px;"><strong>Original Passage:</strong><div style="' + fontCss + 'background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin-top:4px;">' + esc(origSlice.join(" ")) + "</div></div>" +
             '<div><strong>Your Typed Text (Errors in Red):</strong><div style="' + fontCss + 'background:#ffffff;border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin-top:4px;">' + (highlightedTyped || "<em>No text typed.</em>") + "</div></div>" +
             "</div>";
@@ -1135,6 +1197,7 @@
                 e.preventDefault();
             }
         });
+        lockMouseOnTypingBox(typeInput);
         typeInput.addEventListener("input", handleTypingInput);
     });
 })();
