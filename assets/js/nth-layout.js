@@ -48,7 +48,8 @@
             { url: "rssb-english-excel-efficiency.html", icon: "📗", title: "RSSB English Excel Efficiency", desc: "MS Excel 2013 simulator with 10 mock papers, live formulas, Sort & Conditional Formatting.", btn: "Start Excel Test" },
             { url: "cpct-simulator.html", icon: "💻", title: "MP CPCT Typing Simulator", desc: "Official 15-minute Hindi (Remington Gail / Inscript) & English mock test.", btn: "Start CPCT Test" },
             { url: "hartron-typingtest-simulator.html", icon: "⚡", title: "HARTRON SETC Simulator", desc: "Official 5-minute Haryana SETC test in Kruti Dev 010 & English.", btn: "Start SETC Test" },
-            { url: "ssc-simulator.html", icon: "🏛️", title: "SSC CGL / CHSL Simulator", desc: "Practice official SSC DEST keystroke (KDPH) evaluation & error percentage.", btn: "Take SSC Test" },
+            { url: "ssc-simulator.html", icon: "🏛️", title: "SSC CHSL Simulator", desc: "Practice official SSC DEST keystroke (KDPH) evaluation & error percentage.", btn: "Start Test" },
+            { url: "ssc-cgl-typing-simulator.html", icon: "🏛️", title: "SSC CGL Typing Simulator", desc: "For SSC CGL Aspirants. Check your keystroke (KDPH) evaluation & error percentage.", btn: "Start Test" },
             { url: "rrb-ntpc-simulator.html", icon: "🚆", title: "RRB NTPC Typing Simulator", desc: "Railway NTPC skill test simulator with strict 30 WPM English & 25 WPM Hindi rules.", btn: "Start RRB Test" },
             { url: "uppcl-simulator.html", icon: "💡", title: "UPPCL Camp Assistant Test", desc: "Practice UP Power Corporation Hindi Kruti Dev 010 & English typing test.", btn: "Start UPPCL Test" },
             { url: "beltron-simulator.html", icon: "🖥️", title: "Bihar BELTRON DEO Simulator", desc: "Official Mangal Remington Gail Hindi & English typing simulator for BELTRON.", btn: "Start BELTRON" },
@@ -98,7 +99,7 @@
             // Uncomment the 2 lines below once these pages are live:
             ,
             { url: "marriage-biodata-maker.html", icon: "💍", title: "Marriage Biodata Maker", desc: "Create clean, printable Indian marriage biodata in minutes for free.", btn: "Create Biodata" }
-            // ,{ url: "Job-resume-maker.html", icon: "📄", title: "Job Resume Maker", desc: "Build ATS-friendly professional resumes and download as PDF.", btn: "Build Resume" }
+           ,{ url: "Job-resume-maker.html", icon: "📄", title: "Job Resume Maker", desc: "Build ATS-friendly professional resumes and download as PDF.", btn: "Build Resume" }
         ]
     };
 
