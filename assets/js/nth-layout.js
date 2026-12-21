@@ -71,7 +71,7 @@
             { url: "mp-cpct-typing-strategy.html", icon: "📗", title: "MP CPCT 2026 Strategy Guide", desc: "How to clear both MCQ and Hindi/English typing sections in first attempt.", btn: "Read CPCT Guide" },
             { url: "hartron-setc-typing-test-guide.html", icon: "📙", title: "HARTRON SETC Complete Guide", desc: "Official 5-stroke word formula, exemption rules & 30 WPM strategy.", btn: "Read SETC Guide" },
             { url: "ssc-typing-test-rules.html", icon: "📐", title: "SSC Typing Error Calculation", desc: "Understand half-mistakes, full-mistakes, and KDPH evaluation rules.", btn: "Read SSC Rules" },
-            { url: "ssc-chsl-preparation-guide.html", icon: "🏆", title: "SSC CHSL Typing Prep Plan", desc: "Day-by-day practice schedule to hit 35+ WPM with 98% accuracy.", btn: "View Plan" },
+            { url: "ssc-cgl-chsl-typing-skill-test-guide.html", icon: "🏆", title: "SSC CGL & CHSL Typing Prep Plan", desc: "Difference in skill Test & Type test.Complete rules and prepare with accuracy.", btn: "Read in detail" },
             { url: "kruti-dev-alt-codes.html", icon: "🔢", title: "Kruti Dev 010 Alt Codes Chart", desc: "Complete printable chart of special Hindi characters & Alt combinations.", btn: "View Alt Chart" },
             { url: "kruti-vs-mangal-guide.html", icon: "⚖️", title: "Kruti Dev 010 vs Mangal Font", desc: "Which Hindi typing layout should you learn first for government jobs?", btn: "Compare Fonts" },
             { url: "mobile-otg-typing-guide.html", icon: "📱", title: "Practice Typing on Mobile (OTG)", desc: "How to connect a USB keyboard to your phone for exam typing practice.", btn: "Read OTG Guide" },
